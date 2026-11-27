@@ -71,37 +71,43 @@ RideXAI follows a layered web application architecture consisting of three major
 
 The backend processes passenger requests, evaluates vehicle constraints, calculates pickup distances, selects the nearest feasible vehicle, and generates explanations that are displayed on the frontend.
 
-## 6. Project Architecture
+## 6. Project Structure
 
-```mermaid
-flowchart TD
-    A["Passenger / User"] --> B["Frontend Interface"]
-    B --> C["Flask Backend API"]
-
-    C --> D["User Authentication"]
-    C --> E["Ride Request Processing"]
-
-    E --> F["Passenger Request Dataset"]
-    E --> G["Vehicle Dataset"]
-
-    F --> H["Vehicle Matching Module"]
-    G --> H
-
-    H --> I["Capacity Validation"]
-    I --> J["Waiting-Time Validation"]
-    J --> K["Euclidean Distance Calculation"]
-    K --> L["Greedy Vehicle Selection"]
-
-    L --> M["Explainability Module"]
-    M --> N["Matching Results"]
-
-    C --> O["Booking Module"]
-    O --> P[("MySQL Database")]
-
-    N --> B
-    P --> B
+```text
+C2R-19_RideSharing/
+│
+├── backend/
+│   ├── data/
+│   │   ├── requests.csv
+│   │   └── vehicles.csv
+│   │
+│   ├── database/
+│   │   └── schema.sql
+│   │
+│   └── src/
+│       ├── app.py
+│       ├── matching.py
+│       ├── constraints.py
+│       ├── distance.py
+│       ├── explain.py
+│       └── data_loader.py
+│
+├── frontend/
+│   ├── index.html
+│   ├── ride.html
+│   ├── ride.js
+│   ├── result.html
+│   ├── result.js
+│   ├── signup.html
+│   ├── signup.js
+│   ├── script.js
+│   └── style.css
+│
+├── architectureDigm.png
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
-
 **Architecture Workflow:**
 
 1. The passenger accesses the web application.
